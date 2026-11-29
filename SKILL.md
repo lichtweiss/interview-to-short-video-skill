@@ -33,6 +33,7 @@ description: "Turn real interviews into topic-grouped short videos with identity
 |---|---|
 | 选段、人物与构图、章节、晋级状态 | [编辑计划合同](references/editorial_plan.md)；`scripts/validate_editorial_plan.py` |
 | 中途文字编订、字幕修改、用户确认 | [文案编订](references/copy.md)；`scripts/copy_sheet.py` |
+| 清理口语词、调整字幕断句与可读性 | [字幕修订合同](references/subtitle_refinement.md) |
 | 模板、字幕时间映射、配色与尾部处理 | [生产规格与命令](references/production.md)；`scripts/render_interview.py`、`scripts/suggest_palette.py` |
 | 主题目录、预览页和统一清单 | [主题输出](references/themes.md)；`scripts/export_review.py` |
 | 返修或交付核查 | [验收矩阵](references/acceptance_matrix.md) |
@@ -46,6 +47,12 @@ description: "Turn real interviews into topic-grouped short videos with identity
 **回源核对人物与画面。** 多人素材先建立有确认来源的 `identity_map`；画面在场不能证明正在发言。用户纠正优先于 ASR、旧标签及其他项目经验。选段保留对话关系；比较单人、双人、全景构图，裁切需当前画面证据，不能硬套左右位置。详细证据字段见编辑计划合同。
 
 **模板限制与编辑目标分开。** 当前附带渲染器支持连续片段、1080×1920 和 2–3 章节。每条短视频默认至少拆成两个章节；章节从 0 开始，标签与 `semantic_basis` 对应真实转折，不能为凑数改写内容。模板不适合时说明缺口并按用户范围调整。多窗剪辑需干净中间片及显式时间映射。字幕与固定文字各有所有者，避免旧烧字与新字叠加。尾部优先保留源片表情、呼吸和环境声，已有停顿计入目标，不重复加尾巴，不在尾音上淡出。
+
+**字幕文字修订不得扩展剪辑范围。** 用户要求清理口语词或提升可读性时，只修改 SRT 中明确授权的文字及必要的字幕 cue；不得顺带改选题、源时间窗、固定画面文字、章节、构图或视觉风格。字幕以原话优先，保留说话者的词序、句式、例子、数字和语气，只删除明确无信息的迟疑、残留回应、重复和口头填充，并整理标点与换行。不得把原话压缩成总结句或改成书面讲稿。按[字幕修订合同](references/subtitle_refinement.md)区分明确迟疑与承载语气/逻辑的口头词，优先保留原 cue 时间锚点；任何未完成的原声核对都保持 `pending`。
+
+源 SRT 是字幕文字底稿；ASR 转写不可覆盖或补写字幕文字。确需拆 cue 时，只把与源文字可靠匹配的现有字/词级时间戳作为候选；不按字符比例推算时间，匹配不确定时退回源 cue 时间锚点，并保留待听审状态。修订标点后要专查数字、专名和固定搭配，避免标点将一个词或数字拆开。
+
+**保持流程轻量。** 已有可用源 SRT 与本地渲染链路时，直接在副本上修订并测试；不新建工具链或外部服务，不重复已完成的调研，除非出现可验证的缺口。
 
 **样片和批量分别验收。** 样片前以 preview 校验编辑计划；先完成文字确认，再渲染代表片。检查最终 MP4 的首帧、中段、章节转折、尾帧并听完整片，确认后才扩大批次。渲染器是低层工具，不自动执行完整编辑计划检查；校验器也不代替实际听看。
 
